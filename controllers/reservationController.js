@@ -4,6 +4,18 @@ const Reservation = require("../models/Reservation");
 exports.createReservation = async (req, res) => {
     try {
         const { name, phone, guests, date, time } = req.body;
+
+        // --- NEW: OPENING HOURS CHECK ---
+        const [hour, minutes] = time.split(':').map(Number);
+        
+        // Restriction: 10:00 AM (10) to 11:00 PM (23)
+        if (hour < 10 || hour >= 23) {
+            return res.status(400).json({ 
+                message: "Sorry! We are only open from 10:00 AM to 11:00 PM." 
+            });
+        }
+        // --------------------------------
+
         const MAX_TABLES = 5; 
 
         // 1. Convert requested time to a number (e.g., "10:10" -> 610 minutes)
