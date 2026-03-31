@@ -21,6 +21,10 @@ app.get("/test", (req, res) => {
 const reservationRoutes = require("./routes/reservationRoutes");
 app.use("/api/reservations", reservationRoutes);
 
+
+const messageRoutes = require("./routes/messageRoutes");
+app.use("/api/messages", messageRoutes);
+
 // 3. app.listen MUST always be last
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
